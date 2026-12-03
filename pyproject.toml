@@ -1,0 +1,15 @@
+[project]
+name = "wrongkey"
+version = "1.0.0"
+description = "Fix text typed on the wrong keyboard layout, and see why layout 'ciphers' break."
+requires-python = ">=3.9"
+license = { text = "MIT" }
+
+[project.scripts]
+wrongkey = "wrongkey.__main__:main"
+
+[tool.setuptools]
+packages = ["wrongkey"]
+
+[tool.setuptools.package-data]
+wrongkey = ["data.json"]

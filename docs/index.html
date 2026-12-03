@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wrongkey: fix text typed on the wrong keyboard layout</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>wrongkey</h1>
+  <p class="lead">Typed <code>ghbdtn</code> when you meant <b>привет</b>? Paste it in and wrongkey works out which layouts got mixed up and fixes it. It supports 13 layouts, including Russian, Kazakh, Ukrainian, German, French, Turkish, Greek and Hebrew. Everything runs in your browser.</p>
+
+  <div class="bar">
+    <label>Typed on
+      <select id="src"><option value="auto">Auto-detect</option></select>
+    </label>
+    <button id="swap" title="Swap layouts" aria-label="Swap layouts">⇄</button>
+    <label>Meant for
+      <select id="dst"></select>
+    </label>
+  </div>
+
+  <div class="io">
+    <textarea id="in" rows="4" spellcheck="false" placeholder="Paste text typed on the wrong layout…" aria-label="Input text"></textarea>
+    <div class="out-wrap">
+      <div id="out" class="out" aria-live="polite"></div>
+      <button id="copy" class="ghost">Copy</button>
+    </div>
+  </div>
+  <p id="info" class="info"></p>
+  <div class="examples" id="examples"></div>
+
+  <section>
+    <h2>The keyboard, key by key</h2>
+    <p class="muted">Each key shows what you <b>meant</b> (big) and what you <b>typed</b> (small). That's the whole "cipher": one fixed letter-for-letter swap.</p>
+    <div id="kbd" class="kbd"></div>
+  </section>
+
+  <section>
+    <h2>Crack it</h2>
+    <p class="muted">Some people use layout swapping to "encrypt" notes. It's a substitution cipher with a tiny key space: with 13 layouts there are only 169 pairs, so a computer can try every one and pick the answer that reads like a real language.</p>
+    <button id="crack" class="primary">Try every layout pair</button>
+    <div id="crackout"></div>
+  </section>
+
+  <footer>
+    Also by zetatg:
+    <a href="https://zetatg.github.io/rosetta/">rosetta</a> ·
+    <a href="https://zetatg.github.io/haystack/">haystack</a> ·
+    <a href="https://zetatg.github.io/veil/">veil</a>.
+    <a href="https://github.com/zetatg/wrongkey">Source</a>
+  </footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
